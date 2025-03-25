@@ -2020,51 +2020,49 @@ function generateCrosswordFromList(wordsClues) {
 // src/styles/styles.ts
 var crossword_styles = i`
     :host(:not([contenteditable=true]):not([contenteditable=""])) .author-only {
-                display: none;
-            }
-            :host  {
-                overflow-x: auto;
-            }
-            div.wrapper {
-                aspect-ratio: 16 / 9;
-                width: 100%;
-                align-content: left;
-                justify-content: space-around;
-                display: flex;
-                flex-wrap: wrap;
-            }
+        display: none;
+    }
+    :host  {
+        overflow-x: auto;
+    }
+    div.wrapper {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        align-content: left;
+        justify-content: space-around;
+        display: flex;
+        flex-wrap: wrap;
+    }
     div {
-            display:flex;
-            flex-wrap:wrap;
-            align-items: space-between;
-            justify-content:space-between;
-            margin-top: 10px;
-            width: 100%;
-        }
-ww-word-puzzles-cw-cluebox {
-            display:flex;
-            flex-wrap:wrap;
-            align-items: space-between;
-            justify-content:space-between;
-            margin-top: 10px;
-        }
-ww-word-puzzles-cw-cluebox-input {
-            display:contents;
-            flex-wrap:wrap;
-            align-items: space-between;
-            justify-content:space-between;
-            margin-top: 10px;
-        }
-
-div.cw-cluebox-wrapper {
-            display:flex;
-            flex-wrap:none;
-            align-items: space-between;
-            justify-content:center;
-            margin-top: 20px;
-            width: 100%;
-        }
-
+        display:flex;
+        flex-wrap:wrap;
+        align-items: space-between;
+        justify-content:space-between;
+        margin-top: 10px;
+        width: 100%;
+    }
+    webwriter-crossword-cluebox {
+        display:flex;
+        flex-wrap:wrap;
+        align-items: space-between;
+        justify-content:space-between;
+        margin-top: 10px;
+    }
+    webwriter-crossword-cluebox-input {
+        display:contents;
+        flex-wrap:wrap;
+        align-items: space-between;
+        justify-content:space-between;
+        margin-top: 10px;
+    }
+    div.cw-cluebox-wrapper {
+        display:flex;
+        flex-wrap:none;
+        align-items: space-between;
+        justify-content:center;
+        margin-top: 20px;
+        width: 100%;
+    }
 `;
 var cluebox_styles = i`
     [nopreview] {
@@ -24132,9 +24130,9 @@ __decorateClass2([
 // node_modules/@shoelace-style/shoelace/dist/chunks/chunk.RJUO2BMU.js
 SlAnimatedImage.define("sl-animated-image");
 
-// src/widgets/ww-word-puzzles-cw-grid.ts
+// src/widgets/webwriter-crossword-grid.ts
 var DEFAULT_DIMENSION = 9;
-var WwWordPuzzlesCwGrid = class extends WebwriterWordPuzzles {
+var WebwriterCrosswordGrid = class extends WebwriterWordPuzzles {
   _preview = false;
   grid;
   gridEl;
@@ -24323,7 +24321,7 @@ var WwWordPuzzlesCwGrid = class extends WebwriterWordPuzzles {
     return i9;
   }
   /**
-   * Constructor for the cells of the {@link WwWordPuzzlesCrossword.gridEl | grid} DOM element.
+   * Constructor for the cells of the {@link WebwriterCrossword.gridEl | grid} DOM element.
    * 
    * @param {Document} document the root node of the [DOM](https://en.wikipedia.org/wiki/Document_Object_Model#DOM_tree_structure)
    * @param {number} x the row of the cell, 0-indexed
@@ -24464,7 +24462,7 @@ var WwWordPuzzlesCwGrid = class extends WebwriterWordPuzzles {
   // TODO Implement answer checking
   // It should compare the text content of the cell with the answer in this.grid
   /**
-  * Build / construct the {@link WwWordPuzzlesCrossword.gridEl | grid} DOM element that will contain the words and clues
+  * Build / construct the {@link WebwriterCrossword.gridEl | grid} DOM element that will contain the words and clues
   *
   * Dimensions are based on {@link this.grid | grid}.
   *
@@ -24502,31 +24500,31 @@ __decorateClass([
       return this.onPreviewToggle(newValue, oldValue);
     }
   })
-], WwWordPuzzlesCwGrid.prototype, "_preview", 2);
+], WebwriterCrosswordGrid.prototype, "_preview", 2);
 __decorateClass([
   n4({ type: Array, state: true, attribute: true, reflect: true })
-], WwWordPuzzlesCwGrid.prototype, "grid", 2);
+], WebwriterCrosswordGrid.prototype, "grid", 2);
 __decorateClass([
   n4({ type: HTMLDivElement, state: true, attribute: false })
-], WwWordPuzzlesCwGrid.prototype, "gridEl", 2);
+], WebwriterCrosswordGrid.prototype, "gridEl", 2);
 __decorateClass([
   n4({ type: Array, state: true, attribute: true, reflect: true })
-], WwWordPuzzlesCwGrid.prototype, "_wordsClues", 2);
+], WebwriterCrosswordGrid.prototype, "_wordsClues", 2);
 __decorateClass([
   n4({ type: Object, state: true, attribute: false })
-], WwWordPuzzlesCwGrid.prototype, "_cwContext", 2);
+], WebwriterCrosswordGrid.prototype, "_cwContext", 2);
 __decorateClass([
   r6()
-], WwWordPuzzlesCwGrid.prototype, "cur_row", 2);
+], WebwriterCrosswordGrid.prototype, "cur_row", 2);
 __decorateClass([
   r6()
-], WwWordPuzzlesCwGrid.prototype, "cur_col", 2);
-WwWordPuzzlesCwGrid = __decorateClass([
-  t3("ww-word-puzzles-cw-grid")
-], WwWordPuzzlesCwGrid);
+], WebwriterCrosswordGrid.prototype, "cur_col", 2);
+WebwriterCrosswordGrid = __decorateClass([
+  t3("webwriter-crossword-grid")
+], WebwriterCrosswordGrid);
 
-// src/widgets/ww-word-puzzles-cw-cluebox.ts
-var WwWordPuzzlesCwCluebox = class extends WebwriterWordPuzzles {
+// src/widgets/webwriter-crossword-cluebox.ts
+var WebwriterCrosswordCluebox = class extends WebwriterWordPuzzles {
   // All methods have the same names as in crosswords-js
   localize = null;
   #cluebox;
@@ -24621,16 +24619,16 @@ var WwWordPuzzlesCwCluebox = class extends WebwriterWordPuzzles {
 };
 __decorateClass([
   e5(".cluebox")
-], WwWordPuzzlesCwCluebox.prototype, "cluebox", 1);
+], WebwriterCrosswordCluebox.prototype, "cluebox", 1);
 __decorateClass([
   n4({ type: Array, attribute: true, reflect: true })
-], WwWordPuzzlesCwCluebox.prototype, "_wordsClues", 2);
+], WebwriterCrosswordCluebox.prototype, "_wordsClues", 2);
 __decorateClass([
   n4({ type: Object, state: true, attribute: false })
-], WwWordPuzzlesCwCluebox.prototype, "_cwContext", 2);
-WwWordPuzzlesCwCluebox = __decorateClass([
-  t3("ww-word-puzzles-cw-cluebox")
-], WwWordPuzzlesCwCluebox);
+], WebwriterCrosswordCluebox.prototype, "_cwContext", 2);
+WebwriterCrosswordCluebox = __decorateClass([
+  t3("webwriter-crossword-cluebox")
+], WebwriterCrosswordCluebox);
 
 // node_modules/bootstrap-icons/icons/plus-lg.svg
 var plus_lg_default = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">%0A  <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>%0A</svg>';
@@ -24644,8 +24642,8 @@ var magic_default = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" 
 // node_modules/bootstrap-icons/icons/pencil-square.svg
 var pencil_square_default = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">%0A  <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>%0A  <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>%0A</svg>';
 
-// src/widgets/ww-word-puzzles-cw-cluebox-input.ts
-var WwWordPuzzlesCwClueboxInput = class extends WebwriterWordPuzzles {
+// src/widgets/webwriter-crossword-cluebox-input.ts
+var WebwriterCrosswordClueboxInput = class extends WebwriterWordPuzzles {
   // All methods have the same names as in crosswords-js
   localize = null;
   _preview = false;
@@ -24873,39 +24871,39 @@ var WwWordPuzzlesCwClueboxInput = class extends WebwriterWordPuzzles {
 };
 __decorateClass([
   n4({ type: Boolean, state: true, attribute: false })
-], WwWordPuzzlesCwClueboxInput.prototype, "_preview", 2);
+], WebwriterCrosswordClueboxInput.prototype, "_preview", 2);
 __decorateClass([
   e5(".clueboxInput")
-], WwWordPuzzlesCwClueboxInput.prototype, "clueboxInput", 1);
+], WebwriterCrosswordClueboxInput.prototype, "clueboxInput", 1);
 __decorateClass([
   n4({ type: Array, attribute: false })
-], WwWordPuzzlesCwClueboxInput.prototype, "_wordsClues", 2);
+], WebwriterCrosswordClueboxInput.prototype, "_wordsClues", 2);
 __decorateClass([
   e5("sl-drawer")
-], WwWordPuzzlesCwClueboxInput.prototype, "drawer", 1);
-WwWordPuzzlesCwClueboxInput = __decorateClass([
-  t3("ww-word-puzzles-cw-cluebox-input")
-], WwWordPuzzlesCwClueboxInput);
+], WebwriterCrosswordClueboxInput.prototype, "drawer", 1);
+WebwriterCrosswordClueboxInput = __decorateClass([
+  t3("webwriter-crossword-cluebox-input")
+], WebwriterCrosswordClueboxInput);
 
-// src/widgets/webwriter-word-puzzles-crossword.ts
+// src/widgets/webwriter-crossword.ts
 function stopCtrlPropagation(event) {
   if (event.ctrlKey) {
     event.stopPropagation();
   }
 }
-var WwWordPuzzlesCrossword = class extends WebwriterWordPuzzles {
+var WebwriterCrossword = class extends WebwriterWordPuzzles {
   /**
    * @constructor
    * Constructor for the crossword puzzle
    * 
-   * Sets the {@link WwWordPuzzlesCrossword.width | width} and {@link WwWordPuzzlesCrossword.height | height} attributes
+   * Sets the {@link WebwriterCrossword.width | width} and {@link WebwriterCrossword.height | height} attributes
    * Dispatches an event to generate the crossword grid
    */
   constructor(dimension = 8) {
     super();
-    this.gridW = new WwWordPuzzlesCwGrid();
-    this.clueW = new WwWordPuzzlesCwCluebox();
-    this.clueInpW = new WwWordPuzzlesCwClueboxInput();
+    this.gridW = new WebwriterCrosswordGrid();
+    this.clueW = new WebwriterCrosswordCluebox();
+    this.clueInpW = new WebwriterCrosswordClueboxInput();
     this.gridW.grid = Array.from({ length: dimension }, () => Array(dimension).fill(defaultCell()));
     this.gridW.newCrosswordGridDOM(document);
     this.setWordsCluesChildren(this._wordsClues);
@@ -24964,10 +24962,10 @@ var WwWordPuzzlesCrossword = class extends WebwriterWordPuzzles {
       "sl-icon": icon_default,
       "sl-alert": alert_default,
       "sl-drawer": drawer_default,
-      "ww-word-puzzles-cw-grid": WwWordPuzzlesCwGrid,
-      "ww-word-puzzles-cw-cluebox": WwWordPuzzlesCwCluebox,
-      "ww-word-puzzles-cw-cluebox-input": WwWordPuzzlesCwClueboxInput,
-      "webwriter-word-puzzles-crossword": WwWordPuzzlesCrossword
+      "webwriter-crossword-grid": WebwriterCrosswordGrid,
+      "webwriter-crossword-cluebox": WebwriterCrosswordCluebox,
+      "webwriter-crossword-cluebox-input": WebwriterCrosswordClueboxInput,
+      "webwriter-word-puzzles-crossword": WebwriterCrossword
     };
   }
   /**
@@ -24996,24 +24994,24 @@ var WwWordPuzzlesCrossword = class extends WebwriterWordPuzzles {
 };
 __decorateClass([
   n4({ type: Array, attribute: true, reflect: true })
-], WwWordPuzzlesCrossword.prototype, "_wordsClues", 1);
+], WebwriterCrossword.prototype, "_wordsClues", 1);
 __decorateClass([
-  e5("ww-word-puzzles-cw-grid")
-], WwWordPuzzlesCrossword.prototype, "gridW", 2);
+  e5("webwriter-crossword-grid")
+], WebwriterCrossword.prototype, "gridW", 2);
 __decorateClass([
-  e5("ww-word-puzzles-cw-cluebox-input")
-], WwWordPuzzlesCrossword.prototype, "clueInpW", 2);
+  e5("webwriter-crossword-cluebox-input")
+], WebwriterCrossword.prototype, "clueInpW", 2);
 __decorateClass([
-  e5("ww-word-puzzles-cw-cluebox")
-], WwWordPuzzlesCrossword.prototype, "clueW", 2);
+  e5("webwriter-crossword-cluebox")
+], WebwriterCrossword.prototype, "clueW", 2);
 __decorateClass([
   n4({ type: Object, state: true, attribute: false })
-], WwWordPuzzlesCrossword.prototype, "_cwContext", 2);
-WwWordPuzzlesCrossword = __decorateClass([
-  t3("webwriter-word-puzzles-crossword")
-], WwWordPuzzlesCrossword);
+], WebwriterCrossword.prototype, "_cwContext", 2);
+WebwriterCrossword = __decorateClass([
+  t3("webwriter-crossword")
+], WebwriterCrossword);
 export {
-  WwWordPuzzlesCrossword
+  WebwriterCrossword
 };
 /*! Bundled license information:
 
