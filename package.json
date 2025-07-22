@@ -1,9 +1,9 @@
 {
     "name": "@webwriter/word-puzzles",
     "version": "0.9.1",
-    "description": "WebWriter Widget for creating crossword puzzles (and in the future, find-the-word puzzles).",
+    "description": "WebWriter Widget for creating crossword puzzles.",
     "keywords": [
-        "webwriter-widget"
+        "webwriter-widget", "widget-lang-en", "crossword"
     ],
     "license": "MIT",
     "author": "Alexia Weiss",
